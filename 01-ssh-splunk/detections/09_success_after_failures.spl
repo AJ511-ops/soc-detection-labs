@@ -1,0 +1,21 @@
+index=soc_ssh sourcetype=csv source="ssh_p01_batch01.csv"
+run_id="p01-r01"
+| stats min(_time) AS _time BY src_ip dest_host user event_id result
+| sort 0 _time event_id
+| eval failure_time=if(result="failure",_time,null())
+| streamstats time_window=5m current=true
+    count(failure_time) AS failure_count
+    BY src_ip dest_host user
+| eval qualifying_time=if(result="failure" AND failure_count>=5,_time,null())
+| eval qualifying_count=if(isnotnull(qualifying_time),failure_count,null())
+| streamstats current=false
+    last(qualifying_time) AS last_failure
+    last(qualifying_count) AS failed_attempts
+    BY src_ip dest_host user
+| where result="success" AND isnotnull(last_failure)
+| eval gap_seconds=_time-last_failure
+| where gap_seconds>0 AND gap_seconds<=300
+| eval success_time=strftime(_time,"%Y-%m-%d %H:%M:%S %Z")
+| eval last_failure=strftime(last_failure,"%Y-%m-%d %H:%M:%S %Z")
+| eval investigation_status="REVIEW REQUIRED"
+| table src_ip dest_host user failed_attempts last_failure success_time gap_seconds investigation_status

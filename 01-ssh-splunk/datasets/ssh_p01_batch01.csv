@@ -1,0 +1,8 @@
+event_time,dataset_id,run_id,event_id,src_ip,dest_host,user,result,message
+2026-12-16T10:00:10Z,ssh-synthetic-v1,p01-r01,ssh-001,192.0.2.10,lab-a,demo-user,failure,lab-a sshd[1501]: Failed password for demo-user from 192.0.2.10 port 50201 ssh2
+2026-12-16T10:01:10Z,ssh-synthetic-v1,p01-r01,ssh-002,192.0.2.10,lab-a,demo-user,failure,lab-a sshd[1502]: Failed password for demo-user from 192.0.2.10 port 50202 ssh2
+2026-12-16T10:02:10Z,ssh-synthetic-v1,p01-r01,ssh-003,192.0.2.10,lab-a,demo-user,failure,lab-a sshd[1503]: Failed password for demo-user from 192.0.2.10 port 50203 ssh2
+2026-12-16T10:02:10Z,ssh-synthetic-v1,p01-r01,ssh-003,192.0.2.10,lab-a,demo-user,failure,lab-a sshd[1503]: Failed password for demo-user from 192.0.2.10 port 50203 ssh2
+2026-12-16T10:03:10Z,ssh-synthetic-v1,p01-r01,ssh-004,192.0.2.10,lab-a,demo-user,failure,lab-a sshd[1504]: Failed password for demo-user from 192.0.2.10 port 50204 ssh2
+2026-12-16T10:04:10Z,ssh-synthetic-v1,p01-r01,ssh-005,192.0.2.10,lab-a,demo-user,failure,lab-a sshd[1505]: Failed password for demo-user from 192.0.2.10 port 50205 ssh2
+2026-12-16T10:04:20Z,ssh-synthetic-v1,p01-r01,ssh-006,192.0.2.10,lab-a,demo-user,success,lab-a sshd[1506]: Accepted password for demo-user from 192.0.2.10 port 50206 ssh2

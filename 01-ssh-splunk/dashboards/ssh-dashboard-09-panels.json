@@ -1,0 +1,709 @@
+{
+    "title": "SSH Authentication Security Dashboard",
+    "description": "SOC detection engineering lab using synthetic SSH authentication logs to monitor failed logins, identify potential brute-force activity, correlate successful logins following repeated failures, and visualize authentication patterns.",
+    "inputs": {
+        "input_global_trp": {
+            "options": {
+                "defaultValue": "-24h@h,now",
+                "token": "global_time"
+            },
+            "title": "Global Time Range",
+            "type": "input.timerange"
+        }
+    },
+    "defaults": {
+        "dataSources": {
+            "ds.search": {
+                "options": {
+                    "queryParameters": {
+                        "earliest": "$global_time.earliest$",
+                        "latest": "$global_time.latest$"
+                    }
+                }
+            },
+            "ds.spl2": {
+                "options": {
+                    "queryParameters": {
+                        "earliest": "$global_time.earliest$",
+                        "latest": "$global_time.latest$"
+                    }
+                }
+            }
+        },
+        "visualizations": {
+            "global": {
+                "showProgressBar": true
+            }
+        }
+    },
+    "visualizations": {
+        "viz_jf35TlRK": {
+            "containerOptions": {
+                "description": {
+                    "color": "#60A5FA"
+                },
+                "title": {
+                    "color": "#F8FAFC"
+                }
+            },
+            "context": {
+                "convertedColorRange": [
+                    {
+                        "from": 100,
+                        "value": "#dc4e41"
+                    },
+                    {
+                        "from": 70,
+                        "to": 100,
+                        "value": "#f1813f"
+                    },
+                    {
+                        "from": 30,
+                        "to": 70,
+                        "value": "#f8be34"
+                    },
+                    {
+                        "from": 0,
+                        "to": 30,
+                        "value": "#0877a6"
+                    },
+                    {
+                        "to": 0,
+                        "value": "#53a051"
+                    }
+                ]
+            },
+            "dataSources": {
+                "primary": "ds_nKkU5R62"
+            },
+            "options": {
+                "backgroundColor": "#1E293B",
+                "majorColor": "#60A5FA",
+                "majorFontSize": 64,
+                "numberPrecision": 0,
+                "shouldUseThousandSeparators": true,
+                "sparklineDisplay": "below",
+                "trendColor": "#60A5FA",
+                "trendDisplay": "absolute",
+                "unitPosition": "after"
+            },
+            "title": "Total Attempts",
+            "type": "splunk.singlevalue"
+        },
+        "viz_VJRE5BmY": {
+            "containerOptions": {
+                "description": {
+                    "color": "#94A3B8"
+                },
+                "title": {
+                    "color": "#F8FAFC"
+                }
+            },
+            "context": {
+                "convertedColorRange": [
+                    {
+                        "from": 100,
+                        "value": "#dc4e41"
+                    },
+                    {
+                        "from": 70,
+                        "to": 100,
+                        "value": "#f1813f"
+                    },
+                    {
+                        "from": 30,
+                        "to": 70,
+                        "value": "#f8be34"
+                    },
+                    {
+                        "from": 0,
+                        "to": 30,
+                        "value": "#0877a6"
+                    },
+                    {
+                        "to": 0,
+                        "value": "#53a051"
+                    }
+                ]
+            },
+            "dataSources": {
+                "primary": "ds_4zxXzFfG"
+            },
+            "options": {
+                "backgroundColor": "#1E293B",
+                "majorColor": "#F87171",
+                "majorFontSize": 64,
+                "numberPrecision": 0,
+                "shouldUseThousandSeparators": true,
+                "sparklineDisplay": "below",
+                "trendColor": "#F87171",
+                "trendDisplay": "absolute",
+                "unitPosition": "after"
+            },
+            "title": "Failed Attempts",
+            "type": "splunk.singlevalue"
+        },
+        "viz_MDoqFzSq": {
+            "containerOptions": {
+                "description": {
+                    "color": "#94A3B8"
+                },
+                "title": {
+                    "color": "#F8FAFC"
+                }
+            },
+            "context": {
+                "convertedColorRange": [
+                    {
+                        "from": 100,
+                        "value": "#dc4e41"
+                    },
+                    {
+                        "from": 70,
+                        "to": 100,
+                        "value": "#f1813f"
+                    },
+                    {
+                        "from": 30,
+                        "to": 70,
+                        "value": "#f8be34"
+                    },
+                    {
+                        "from": 0,
+                        "to": 30,
+                        "value": "#0877a6"
+                    },
+                    {
+                        "to": 0,
+                        "value": "#53a051"
+                    }
+                ]
+            },
+            "dataSources": {
+                "primary": "ds_FLSDbxKM"
+            },
+            "options": {
+                "backgroundColor": "#1E293B",
+                "majorColor": "#4ADE80",
+                "majorFontSize": 64,
+                "numberPrecision": 0,
+                "shouldUseThousandSeparators": true,
+                "sparklineDisplay": "below",
+                "trendColor": "#4ADE80",
+                "trendDisplay": "absolute",
+                "unitPosition": "after"
+            },
+            "title": "Successful Attempts",
+            "type": "splunk.singlevalue"
+        },
+        "viz_J0Fsm93f": {
+            "containerOptions": {
+                "description": {
+                    "color": "#94A3B8"
+                },
+                "title": {
+                    "color": "#F8FAFC"
+                }
+            },
+            "context": {
+                "convertedColorRange": [
+                    {
+                        "from": 100,
+                        "value": "#dc4e41"
+                    },
+                    {
+                        "from": 70,
+                        "to": 100,
+                        "value": "#f1813f"
+                    },
+                    {
+                        "from": 30,
+                        "to": 70,
+                        "value": "#f8be34"
+                    },
+                    {
+                        "from": 0,
+                        "to": 30,
+                        "value": "#0877a6"
+                    },
+                    {
+                        "to": 0,
+                        "value": "#53a051"
+                    }
+                ]
+            },
+            "dataSources": {
+                "primary": "ds_jxnztba9"
+            },
+            "options": {
+                "backgroundColor": "#1E293B",
+                "majorColor": "#FBBF24",
+                "majorFontSize": 64,
+                "numberPrecision": 0,
+                "shouldUseThousandSeparators": true,
+                "sparklineDisplay": "below",
+                "trendColor": "#FBBF24",
+                "trendDisplay": "absolute",
+                "unitPosition": "after"
+            },
+            "title": "Duplicate Events",
+            "type": "splunk.singlevalue"
+        },
+        "viz_1EYt4zB3": {
+            "containerOptions": {
+                "description": {
+                    "color": "#94A3B8"
+                },
+                "title": {
+                    "color": "#F8FAFC"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_nT6406FY"
+            },
+            "options": {
+                "backgroundColor": "#1E293B",
+                "dataValuesDisplay": "off",
+                "legendDisplay": "right",
+                "legendTruncation": "ellipsisMiddle",
+                "showIndependentYRanges": false,
+                "showRoundedY2AxisLabels": false,
+                "showSplitSeries": false,
+                "showY2MajorGridLines": true,
+                "xAxisTitleVisibility": "show",
+                "y2AxisAbbreviation": "auto",
+                "y2AxisTitleVisibility": "show",
+                "yAxisAbbreviation": "auto",
+                "yAxisScale": "linear",
+                "yAxisTitleVisibility": "show",
+                "legendMode": "standard",
+                "lineWidth": 3,
+                "markerDisplay": "filled",
+                "nullValueDisplay": "gaps",
+                "seriesColors": [
+                    "#F87171",
+                    "#4ADE80",
+                    "#00CDAF",
+                    "#DD9900",
+                    "#FF677B",
+                    "#CB2196",
+                    "#813193",
+                    "#0051B5",
+                    "#008C80",
+                    "#99B100",
+                    "#FFA476",
+                    "#FF6ACE",
+                    "#AE8CFF",
+                    "#00689D",
+                    "#00490A",
+                    "#465D00",
+                    "#9D6300",
+                    "#F6540B",
+                    "#FF969E",
+                    "#E47BFE"
+                ],
+                "showOverlayY2Axis": false,
+                "xAxisLabelRotation": 0,
+                "y2AxisScale": "linear"
+            },
+            "title": "Authentication Activity Over Time",
+            "type": "splunk.line"
+        },
+        "viz_pnX5JSQs": {
+            "containerOptions": {
+                "description": {
+                    "color": "#94A3B8"
+                },
+                "title": {
+                    "color": "#F8FAFC"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_IBwjB38O"
+            },
+            "options": {
+                "backgroundColor": "#1E293B",
+                "dataValuesDisplay": "off",
+                "legendDisplay": "right",
+                "legendTruncation": "ellipsisMiddle",
+                "showIndependentYRanges": false,
+                "showRoundedY2AxisLabels": false,
+                "showSplitSeries": false,
+                "showY2MajorGridLines": true,
+                "xAxisTitleVisibility": "show",
+                "y2AxisAbbreviation": "auto",
+                "y2AxisTitleVisibility": "show",
+                "yAxisAbbreviation": "auto",
+                "yAxisScale": "linear",
+                "yAxisTitleVisibility": "show",
+                "seriesColors": [
+                    "#F87171",
+                    "#7B56DB",
+                    "#009CEB",
+                    "#00CDAF",
+                    "#DD9900",
+                    "#FF677B",
+                    "#CB2196",
+                    "#813193",
+                    "#0051B5",
+                    "#008C80",
+                    "#99B100",
+                    "#FFA476",
+                    "#FF6ACE",
+                    "#AE8CFF",
+                    "#00689D",
+                    "#00490A",
+                    "#465D00",
+                    "#9D6300",
+                    "#F6540B",
+                    "#FF969E",
+                    "#E47BFE"
+                ],
+                "stackMode": "auto"
+            },
+            "title": "Failed Attempts by Source IP",
+            "type": "splunk.bar"
+        },
+        "viz_9dgB2cyt": {
+            "containerOptions": {
+                "description": {
+                    "color": "#94A3B8"
+                },
+                "title": {
+                    "color": "#F8FAFC"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_n5CbEuqS"
+            },
+            "options": {
+                "backgroundColor": "#1E293B",
+                "dataValuesDisplay": "off",
+                "legendDisplay": "right",
+                "legendTruncation": "ellipsisMiddle",
+                "showIndependentYRanges": false,
+                "showRoundedY2AxisLabels": false,
+                "showSplitSeries": false,
+                "showY2MajorGridLines": true,
+                "xAxisTitleVisibility": "show",
+                "y2AxisAbbreviation": "auto",
+                "y2AxisTitleVisibility": "show",
+                "yAxisAbbreviation": "auto",
+                "yAxisScale": "linear",
+                "yAxisTitleVisibility": "show",
+                "seriesColors": [
+                    "#A78BFA",
+                    "#009CEB",
+                    "#00CDAF",
+                    "#DD9900",
+                    "#FF677B",
+                    "#CB2196",
+                    "#813193",
+                    "#0051B5",
+                    "#008C80",
+                    "#99B100",
+                    "#FFA476",
+                    "#FF6ACE",
+                    "#AE8CFF",
+                    "#00689D",
+                    "#00490A",
+                    "#465D00",
+                    "#9D6300",
+                    "#F6540B",
+                    "#FF969E",
+                    "#E47BFE"
+                ],
+                "stackMode": "auto"
+            },
+            "title": "Targeted Usernames",
+            "type": "splunk.bar"
+        },
+        "viz_iBycNAwo": {
+            "containerOptions": {
+                "description": {
+                    "color": "#94A3B8"
+                },
+                "title": {
+                    "color": "#F8FAFC"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_SyGgHA9X"
+            },
+            "options": {
+                "backgroundColor": "#1E293B",
+                "count": 20,
+                "dataOverlayMode": "none",
+                "drilldown": "none",
+                "showInternalFields": false,
+                "showRowNumbers": false,
+                "tableFormat": {
+                    "headerBackgroundColor": "> backgroundColor | setColorChannel(tableHeaderBackgroundColorConfig)",
+                    "headerColor": "> headerBackgroundColor | maxContrast(tableRowColorMaxContrast)",
+                    "rowBackgroundColors": "> table | seriesByIndex(0) | pick(tableAltRowBackgroundColorsByBackgroundColor)",
+                    "rowColors": "> rowBackgroundColors | maxContrast(tableRowColorMaxContrast)"
+                }
+            },
+            "title": "Suspected SSH Brute-Force Activity",
+            "type": "splunk.table"
+        },
+        "viz_MObhbdtJ": {
+            "containerOptions": {
+                "description": {
+                    "color": "#94A3B8"
+                },
+                "title": {
+                    "color": "#F8FAFC"
+                }
+            },
+            "dataSources": {
+                "primary": "ds_H95hgMED"
+            },
+            "options": {
+                "backgroundColor": "#1E293B",
+                "count": 20,
+                "dataOverlayMode": "none",
+                "drilldown": "none",
+                "showInternalFields": false,
+                "showRowNumbers": false,
+                "tableFormat": {
+                    "headerBackgroundColor": "> backgroundColor | setColorChannel(tableHeaderBackgroundColorConfig)",
+                    "headerColor": "> headerBackgroundColor | maxContrast(tableRowColorMaxContrast)",
+                    "rowBackgroundColors": "> table | seriesByIndex(0) | pick(tableAltRowBackgroundColorsByBackgroundColor)",
+                    "rowColors": "> rowBackgroundColors | maxContrast(tableRowColorMaxContrast)"
+                }
+            },
+            "title": "Successful Login Following Repeated Failures",
+            "type": "splunk.table"
+        }
+    },
+    "dataSources": {
+        "ds_nKkU5R62": {
+            "name": "Total Unique Authentication Attempts - Single value search",
+            "options": {
+                "query": "index=soc_ssh sourcetype=csv source=\"ssh_p01_batch01.csv\"\nrun_id=\"p01-r01\"\n| stats dc(event_id) AS total_authentication_attempts",
+                "queryParameters": {
+                    "earliest": "$global_time.earliest$",
+                    "latest": "$global_time.latest$",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_4zxXzFfG": {
+            "name": "Failed Authentication Attempts search",
+            "options": {
+                "query": "index=soc_ssh sourcetype=csv source=\"ssh_p01_batch01.csv\"\nrun_id=\"p01-r01\" result=\"failure\"\n| stats dc(event_id) AS failed_authentication_attempts",
+                "queryParameters": {
+                    "earliest": "$global_time.earliest$",
+                    "latest": "$global_time.latest$",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_FLSDbxKM": {
+            "name": "Successful Authentication Attempts search",
+            "options": {
+                "query": "index=soc_ssh sourcetype=csv source=\"ssh_p01_batch01.csv\"\nrun_id=\"p01-r01\" result=\"success\"\n| stats dc(event_id) AS successful_authentication_attempts",
+                "queryParameters": {
+                    "earliest": "$global_time.earliest$",
+                    "latest": "$global_time.latest$",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_jxnztba9": {
+            "name": "Duplicate Events search",
+            "options": {
+                "query": "index=soc_ssh sourcetype=csv source=\"ssh_p01_batch01.csv\"\nrun_id=\"p01-r01\"\n| stats count(event_id) AS total_events\n        dc(event_id) AS unique_events\n| eval duplicate_events=total_events-unique_events\n| table duplicate_events",
+                "queryParameters": {
+                    "earliest": "$global_time.earliest$",
+                    "latest": "$global_time.latest$",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_nT6406FY": {
+            "name": "Authentication Activity Over Time search",
+            "options": {
+                "query": "index=soc_ssh sourcetype=csv source=\"ssh_p01_batch01.csv\"\nrun_id=\"p01-r01\"\n| timechart span=1m fixedrange=false\n    dc(event_id) BY result\n    useother=false usenull=false\n| fillnull value=0",
+                "queryParameters": {
+                    "earliest": "$global_time.earliest$",
+                    "latest": "$global_time.latest$",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_IBwjB38O": {
+            "name": "Failed Attempts by Source IP search",
+            "options": {
+                "query": "index=soc_ssh sourcetype=csv source=\"ssh_p01_batch01.csv\"\nrun_id=\"p01-r01\" result=\"failure\"\n| stats dc(event_id) AS failed_attempts BY src_ip\n| sort 10 - failed_attempts",
+                "queryParameters": {
+                    "earliest": "$global_time.earliest$",
+                    "latest": "$global_time.latest$",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_n5CbEuqS": {
+            "name": "Targeted Usernames search",
+            "options": {
+                "query": "index=soc_ssh sourcetype=csv source=\"ssh_p01_batch01.csv\"\nrun_id=\"p01-r01\" result=\"failure\"\n| stats dc(event_id) AS failed_attempts BY user\n| sort 10 - failed_attempts",
+                "queryParameters": {
+                    "earliest": "$global_time.earliest$",
+                    "latest": "$global_time.latest$",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_SyGgHA9X": {
+            "name": "Suspected SSH Brute-Force Activity search",
+            "options": {
+                "query": "index=soc_ssh sourcetype=csv source=\"ssh_p01_batch01.csv\"\nrun_id=\"p01-r01\" result=\"failure\"\n| stats min(_time) AS _time BY src_ip dest_host user event_id\n| sort 0 _time event_id\n| streamstats time_window=5m current=true\n    count AS failed_attempts\n    min(_time) AS first_failure\n    BY src_ip dest_host user\n| where failed_attempts>=5\n| eval duration_seconds=_time-first_failure\n| eval first_failure=strftime(first_failure,\"%Y-%m-%d %H:%M:%S %Z\")\n| eval last_failure=strftime(_time,\"%Y-%m-%d %H:%M:%S %Z\")\n| eval detection_status=\"DETECTED\"\n| table src_ip dest_host user failed_attempts first_failure last_failure duration_seconds detection_status",
+                "queryParameters": {
+                    "earliest": "$global_time.earliest$",
+                    "latest": "$global_time.latest$",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_H95hgMED": {
+            "name": "Successful Login Following Repeated Failures search",
+            "options": {
+                "query": "index=soc_ssh sourcetype=csv source=\"ssh_p01_batch01.csv\"\nrun_id=\"p01-r01\"\n| stats min(_time) AS _time BY src_ip dest_host user event_id result\n| sort 0 _time event_id\n| eval failure_time=if(result=\"failure\",_time,null())\n| streamstats time_window=5m current=true\n    count(failure_time) AS failure_count\n    BY src_ip dest_host user\n| eval qualifying_time=if(result=\"failure\" AND failure_count>=5,_time,null())\n| eval qualifying_count=if(isnotnull(qualifying_time),failure_count,null())\n| streamstats current=false\n    last(qualifying_time) AS last_failure\n    last(qualifying_count) AS failed_attempts\n    BY src_ip dest_host user\n| where result=\"success\" AND isnotnull(last_failure)\n| eval gap_seconds=_time-last_failure\n| where gap_seconds>0 AND gap_seconds<=300\n| eval success_time=strftime(_time,\"%Y-%m-%d %H:%M:%S %Z\")\n| eval last_failure=strftime(last_failure,\"%Y-%m-%d %H:%M:%S %Z\")\n| eval investigation_status=\"REVIEW REQUIRED\"\n| table src_ip dest_host user failed_attempts last_failure success_time gap_seconds investigation_status",
+                "queryParameters": {
+                    "earliest": "$global_time.earliest$",
+                    "latest": "$global_time.latest$",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        }
+    },
+    "layout": {
+        "globalInputs": [
+            "input_global_trp"
+        ],
+        "layoutDefinitions": {
+            "layout_1": {
+                "options": {
+                    "height": 960,
+                    "width": 1440
+                },
+                "structure": [
+                    {
+                        "item": "viz_jf35TlRK",
+                        "position": {
+                            "h": 186,
+                            "w": 368,
+                            "x": 0,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_VJRE5BmY",
+                        "position": {
+                            "h": 186,
+                            "w": 359,
+                            "x": 368,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_MDoqFzSq",
+                        "position": {
+                            "h": 186,
+                            "w": 357,
+                            "x": 727,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_J0Fsm93f",
+                        "position": {
+                            "h": 186,
+                            "w": 356,
+                            "x": 1084,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_1EYt4zB3",
+                        "position": {
+                            "h": 246,
+                            "w": 1440,
+                            "x": 0,
+                            "y": 186
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_pnX5JSQs",
+                        "position": {
+                            "h": 192,
+                            "w": 1440,
+                            "x": 0,
+                            "y": 432
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_9dgB2cyt",
+                        "position": {
+                            "h": 189,
+                            "w": 1440,
+                            "x": 0,
+                            "y": 624
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_iBycNAwo",
+                        "position": {
+                            "h": 173,
+                            "w": 1440,
+                            "x": 0,
+                            "y": 813
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_MObhbdtJ",
+                        "position": {
+                            "h": 186,
+                            "w": 1440,
+                            "x": 0,
+                            "y": 986
+                        },
+                        "type": "block"
+                    }
+                ],
+                "type": "grid"
+            }
+        },
+        "options": {},
+        "tabs": {
+            "items": [
+                {
+                    "label": "Authentication Overview",
+                    "layoutId": "layout_1"
+                }
+            ]
+        }
+    },
+    "applicationProperties": {
+        "hideEdit": false,
+        "hideExport": false
+    }
+}

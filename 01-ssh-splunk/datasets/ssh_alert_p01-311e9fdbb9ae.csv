@@ -1,0 +1,8 @@
+event_time,dataset_id,run_id,event_id,src_ip,dest_host,user,result,message
+2026-12-17T13:56:10Z,ssh-synthetic-v1,p01-311e9fdbb9ae,ssh-001,192.0.2.20,lab-a,demo-user,failure,Synthetic SSH authentication failure
+2026-12-17T13:57:00Z,ssh-synthetic-v1,p01-311e9fdbb9ae,ssh-002,192.0.2.20,lab-a,demo-user,failure,Synthetic SSH authentication failure
+2026-12-17T13:58:00Z,ssh-synthetic-v1,p01-311e9fdbb9ae,ssh-003,192.0.2.20,lab-a,demo-user,failure,Synthetic SSH authentication failure
+2026-12-17T13:58:00Z,ssh-synthetic-v1,p01-311e9fdbb9ae,ssh-003,192.0.2.20,lab-a,demo-user,failure,Synthetic SSH authentication failure
+2026-12-17T13:58:40Z,ssh-synthetic-v1,p01-311e9fdbb9ae,ssh-004,192.0.2.20,lab-a,demo-user,failure,Synthetic SSH authentication failure
+2026-12-17T13:59:20Z,ssh-synthetic-v1,p01-311e9fdbb9ae,ssh-005,192.0.2.20,lab-a,demo-user,failure,Synthetic SSH authentication failure
+2026-12-17T14:00:10Z,ssh-synthetic-v1,p01-311e9fdbb9ae,ssh-006,192.0.2.20,lab-a,demo-user,failure,Synthetic SSH authentication failure

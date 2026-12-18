@@ -1,0 +1,6 @@
+index=soc_ssh sourcetype=csv source="ssh_p01_batch01.csv"
+run_id="p01-r01"
+| stats count(event_id) AS total_events
+        dc(event_id) AS unique_events
+| eval duplicate_events=total_events-unique_events
+| table duplicate_events

@@ -1,0 +1,14 @@
+index=soc_ssh sourcetype=csv source="ssh_p01_batch01.csv"
+run_id="p01-r01" result="failure"
+| stats min(_time) AS _time BY src_ip dest_host user event_id
+| sort 0 _time event_id
+| streamstats time_window=5m current=true
+    count AS failed_attempts
+    min(_time) AS first_failure
+    BY src_ip dest_host user
+| where failed_attempts>=5
+| eval duration_seconds=_time-first_failure
+| eval first_failure=strftime(first_failure,"%Y-%m-%d %H:%M:%S %Z")
+| eval last_failure=strftime(_time,"%Y-%m-%d %H:%M:%S %Z")
+| eval detection_status="DETECTED"
+| table src_ip dest_host user failed_attempts first_failure last_failure duration_seconds detection_status

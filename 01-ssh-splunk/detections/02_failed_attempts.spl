@@ -1,0 +1,3 @@
+index=soc_ssh sourcetype=csv source="ssh_p01_batch01.csv"
+run_id="p01-r01" result="failure"
+| stats dc(event_id) AS failed_authentication_attempts

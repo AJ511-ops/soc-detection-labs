@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+credentials.json
+secrets.json
+
+# Private evidence and backups
+soc-private-backup/
+private/
+unredacted/
+redacted-preview/
+*.bak
+*.backup
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+.directory
+
+# Editor configuration
+.vscode/
+.idea/
+
+# Splunk local configuration
+**/etc/auth/
+**/etc/passwd
+**/etc/system/local/
+splunk.secret
+
+# Raw network captures
+*.pcap
+*.pcapng

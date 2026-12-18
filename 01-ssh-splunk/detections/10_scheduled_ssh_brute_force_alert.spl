@@ -1,0 +1,17 @@
+index=soc_ssh sourcetype=csv
+dataset_id="ssh-synthetic-v1" result="failure"
+| stats min(_time) AS _time
+    BY run_id src_ip dest_host user event_id
+| sort 0 _time event_id
+| streamstats time_window=5m current=true
+    count AS failed_attempts
+    min(_time) AS first_failure
+    BY run_id src_ip dest_host user
+| addinfo
+| where failed_attempts>=5 AND _time>=info_max_time-60
+| eval duration_seconds=_time-first_failure
+| eval first_failure=strftime(first_failure,"%Y-%m-%d %H:%M:%S %Z")
+| eval last_failure=strftime(_time,"%Y-%m-%d %H:%M:%S %Z")
+| eval severity="HIGH"
+| eval alert_name="SSH Brute Force Detection"
+| table alert_name severity run_id src_ip dest_host user failed_attempts first_failure last_failure duration_seconds
