@@ -1,0 +1,81 @@
+{
+    "summary": {
+        "datasets_processed": 2,
+        "raw_events": 14,
+        "valid_events": 14,
+        "unique_events": 12,
+        "duplicate_events": 2,
+        "rejected_events": 0,
+        "conflicting_groups": 0,
+        "unique_failures": 11,
+        "unique_successes": 1,
+        "brute_force_detections": 3,
+        "success_correlations": 1,
+        "failure_threshold": 5,
+        "detection_window_seconds": 300,
+        "correlation_window_seconds": 300,
+        "timezone": "UTC"
+    },
+    "brute_force_detections": [
+        {
+            "alert_name": "SSH Brute Force Detection",
+            "severity": "HIGH",
+            "dataset_id": "ssh-synthetic-v1",
+            "run_id": "p01-r01",
+            "src_ip": "192.0.2.10",
+            "dest_host": "lab-a",
+            "user": "demo-user",
+            "event_id": "ssh-005",
+            "failed_attempts": 5,
+            "first_failure": "2026-12-16T10:00:10Z",
+            "last_failure": "2026-12-16T10:04:10Z",
+            "duration_seconds": 240.0
+        },
+        {
+            "alert_name": "SSH Brute Force Detection",
+            "severity": "HIGH",
+            "dataset_id": "ssh-synthetic-v1",
+            "run_id": "p01-311e9fdbb9ae",
+            "src_ip": "192.0.2.20",
+            "dest_host": "lab-a",
+            "user": "demo-user",
+            "event_id": "ssh-005",
+            "failed_attempts": 5,
+            "first_failure": "2026-12-17T13:56:10Z",
+            "last_failure": "2026-12-17T13:59:20Z",
+            "duration_seconds": 190.0
+        },
+        {
+            "alert_name": "SSH Brute Force Detection",
+            "severity": "HIGH",
+            "dataset_id": "ssh-synthetic-v1",
+            "run_id": "p01-311e9fdbb9ae",
+            "src_ip": "192.0.2.20",
+            "dest_host": "lab-a",
+            "user": "demo-user",
+            "event_id": "ssh-006",
+            "failed_attempts": 6,
+            "first_failure": "2026-12-17T13:56:10Z",
+            "last_failure": "2026-12-17T14:00:10Z",
+            "duration_seconds": 240.0
+        }
+    ],
+    "success_correlations": [
+        {
+            "alert_name": "SSH Success After Repeated Failures",
+            "dataset_id": "ssh-synthetic-v1",
+            "run_id": "p01-r01",
+            "src_ip": "192.0.2.10",
+            "dest_host": "lab-a",
+            "user": "demo-user",
+            "failure_event_id": "ssh-005",
+            "success_event_id": "ssh-006",
+            "failed_attempts": 5,
+            "first_failure": "2026-12-16T10:00:10Z",
+            "last_failure": "2026-12-16T10:04:10Z",
+            "success_time": "2026-12-16T10:04:20Z",
+            "gap_seconds": 10.0,
+            "investigation_status": "REVIEW REQUIRED"
+        }
+    ]
+}

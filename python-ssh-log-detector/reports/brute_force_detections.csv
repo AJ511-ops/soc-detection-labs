@@ -1,0 +1,4 @@
+alert_name,severity,dataset_id,run_id,src_ip,dest_host,user,event_id,failed_attempts,first_failure,last_failure,duration_seconds
+SSH Brute Force Detection,HIGH,ssh-synthetic-v1,p01-r01,192.0.2.10,lab-a,demo-user,ssh-005,5,2026-12-16T10:00:10Z,2026-12-16T10:04:10Z,240.0
+SSH Brute Force Detection,HIGH,ssh-synthetic-v1,p01-311e9fdbb9ae,192.0.2.20,lab-a,demo-user,ssh-005,5,2026-12-17T13:56:10Z,2026-12-17T13:59:20Z,190.0
+SSH Brute Force Detection,HIGH,ssh-synthetic-v1,p01-311e9fdbb9ae,192.0.2.20,lab-a,demo-user,ssh-006,6,2026-12-17T13:56:10Z,2026-12-17T14:00:10Z,240.0

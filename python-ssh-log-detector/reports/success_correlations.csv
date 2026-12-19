@@ -1,0 +1,2 @@
+alert_name,dataset_id,run_id,src_ip,dest_host,user,failure_event_id,success_event_id,failed_attempts,first_failure,last_failure,success_time,gap_seconds,investigation_status
+SSH Success After Repeated Failures,ssh-synthetic-v1,p01-r01,192.0.2.10,lab-a,demo-user,ssh-005,ssh-006,5,2026-12-16T10:00:10Z,2026-12-16T10:04:10Z,2026-12-16T10:04:20Z,10.0,REVIEW REQUIRED
