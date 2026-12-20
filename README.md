@@ -13,6 +13,7 @@ validation results and supporting evidence.
 |---|---|---|
 | [SSH Brute-Force Detection and Investigation](ssh-brute-force-detection-splunk/README.md) | Detect repeated SSH authentication failures, correlate successful logins and investigate scheduled alerts. | Splunk Enterprise, SPL, Python, Linux |
 | [Python SSH Log Detector](python-ssh-log-detector/README.md) | Build a command-line authentication log detector and validate rolling-window detection against Splunk. | Python, CSV, JSON, unittest |
+| [Port Scan Detection Using Zeek](port-scan-detection-zeek/README.md) | Identify vertical and horizontal scans in synthetic connection logs and investigate benign explanations. | Zeek, Python, Linux |
 
 ## Technical Skills
 

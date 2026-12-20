@@ -1,0 +1,133 @@
+{
+    "dataset": "synthetic_conn.tsv",
+    "sha256": "2e4346061e23827b5faa9e9d4aad517a0f87dda8895ac5afc85af7dd99cc10e1",
+    "unique_connections": 79,
+    "scenarios_tested": 8,
+    "scenarios_passed": 8,
+    "scenarios_failed": 0,
+    "vertical_detections": [
+        {
+            "alert_name": "Suspected Vertical Port Scan",
+            "severity": "MEDIUM",
+            "src_ip": "192.0.2.11",
+            "dest_ip": "198.51.100.10",
+            "protocol": "tcp",
+            "connection_state": "S0",
+            "unique_ports": 10,
+            "destination_ports": [
+                8000,
+                8001,
+                8002,
+                8003,
+                8004,
+                8005,
+                8006,
+                8007,
+                8008,
+                8009
+            ],
+            "connection_count": 10,
+            "first_seen": 1797760800.0,
+            "last_seen": 1797760845.0,
+            "duration_seconds": 45.0,
+            "threshold": 10,
+            "window_seconds": 60
+        }
+    ],
+    "horizontal_detections": [
+        {
+            "alert_name": "Suspected Horizontal Port Scan",
+            "severity": "MEDIUM",
+            "src_ip": "192.0.2.12",
+            "dest_port": 443,
+            "protocol": "tcp",
+            "connection_state": "S0",
+            "unique_hosts": 10,
+            "destination_hosts": [
+                "198.51.100.20",
+                "198.51.100.21",
+                "198.51.100.22",
+                "198.51.100.23",
+                "198.51.100.24",
+                "198.51.100.25",
+                "198.51.100.26",
+                "198.51.100.27",
+                "198.51.100.28",
+                "198.51.100.29"
+            ],
+            "connection_count": 10,
+            "first_seen": 1797760920.0,
+            "last_seen": 1797760965.0,
+            "duration_seconds": 45.0,
+            "threshold": 10,
+            "window_seconds": 60
+        }
+    ],
+    "scenario_results": [
+        {
+            "scenario": "T01",
+            "expected_vertical": 1,
+            "observed_vertical": 1,
+            "expected_horizontal": 0,
+            "observed_horizontal": 0,
+            "status": "PASS"
+        },
+        {
+            "scenario": "T02",
+            "expected_vertical": 0,
+            "observed_vertical": 0,
+            "expected_horizontal": 1,
+            "observed_horizontal": 1,
+            "status": "PASS"
+        },
+        {
+            "scenario": "T03",
+            "expected_vertical": 0,
+            "observed_vertical": 0,
+            "expected_horizontal": 0,
+            "observed_horizontal": 0,
+            "status": "PASS"
+        },
+        {
+            "scenario": "T04",
+            "expected_vertical": 0,
+            "observed_vertical": 0,
+            "expected_horizontal": 0,
+            "observed_horizontal": 0,
+            "status": "PASS"
+        },
+        {
+            "scenario": "T05",
+            "expected_vertical": 0,
+            "observed_vertical": 0,
+            "expected_horizontal": 0,
+            "observed_horizontal": 0,
+            "status": "PASS"
+        },
+        {
+            "scenario": "T06",
+            "expected_vertical": 0,
+            "observed_vertical": 0,
+            "expected_horizontal": 0,
+            "observed_horizontal": 0,
+            "status": "PASS"
+        },
+        {
+            "scenario": "T07",
+            "expected_vertical": 0,
+            "observed_vertical": 0,
+            "expected_horizontal": 0,
+            "observed_horizontal": 0,
+            "status": "PASS"
+        },
+        {
+            "scenario": "T08",
+            "expected_vertical": 0,
+            "observed_vertical": 0,
+            "expected_horizontal": 0,
+            "observed_horizontal": 0,
+            "status": "PASS"
+        }
+    ],
+    "validation_status": "PASS"
+}
